@@ -7,7 +7,7 @@ Children create characters, design their own clothes from garment templates (col
 **Status:** early design. Nothing is playable yet.
 
 - [Vision](docs/vision.md)
-- [Architecture decisions](docs/decisions/)
+- [Architecture decisions](docs/adr/)
 - [Instructions for AI coding agents](AGENTS.md)
 
 ## Licence

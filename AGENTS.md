@@ -7,7 +7,7 @@ Canonical instructions for every AI coding agent working in this repository (Cod
 A free, desktop-browser creative game for children: character creation, fashion design on garment templates, dress-up, makeovers and a photo studio. No accounts, no backend, no purchases, no scores.
 
 - Product intent: @docs/vision.md is the source of truth. Read it before proposing features or architecture.
-- Decisions: `docs/decisions/` holds architecture decision records (ADRs). Read the relevant ones before changing an area; add one when you make a decision that is costly to reverse.
+- Decisions: `docs/adr/` holds architecture decision records (ADRs). Read the relevant ones before changing an area. Format and the bar for writing one: `.agents/skills/domain-modeling/ADR-FORMAT.md`.
 
 ## Status
 
@@ -54,12 +54,26 @@ These follow from the vision's guiding principles. Violating one is a bug.
 - Docs use British English, matching the vision.
 - Never commit secrets, `.env` files or personal data.
 
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `tucktuck101/AJ-Fashion-game`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, each label named after its role (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
 ## Vendor neutrality
 
 This repository must work the same with any agent or model.
 
 - `AGENTS.md` (this file) is the single source of truth for agent instructions.
-- `CLAUDE.md` only imports this file, for tools that read `CLAUDE.md` instead of `AGENTS.md`. Do not add content there.
+- `CLAUDE.md` only imports this file, for tools that read `CLAUDE.md` instead of `AGENTS.md`. Do not add content there. When a skill says to edit `CLAUDE.md`, edit this file instead.
 - `.omp/RULES.md` is a short list of hard rules that the omp harness keeps in context for long sessions and passes to subagents. Keep it consistent with this file.
 - Project skills live in `.agents/skills/` (read by omp and Codex). Provenance and update steps are in `.agents/skills/README.md`. Do not put skills in `.claude/skills/` or `.codex/skills/`.
 - Do not add other vendor-specific instruction files (`.cursorrules`, `.github/copilot-instructions.md`, `.claude/CLAUDE.md`, …). If a tool needs one, make it a pointer to this file.
