@@ -61,5 +61,6 @@ This repository must work the same with any agent or model.
 - `AGENTS.md` (this file) is the single source of truth for agent instructions.
 - `CLAUDE.md` only imports this file, for tools that read `CLAUDE.md` instead of `AGENTS.md`. Do not add content there.
 - `.omp/RULES.md` is a short list of hard rules that the omp harness keeps in context for long sessions and passes to subagents. Keep it consistent with this file.
+- Project skills live in `.agents/skills/` (read by omp and Codex). Provenance and update steps are in `.agents/skills/README.md`. Do not put skills in `.claude/skills/` or `.codex/skills/`.
 - Do not add other vendor-specific instruction files (`.cursorrules`, `.github/copilot-instructions.md`, `.claude/CLAUDE.md`, …). If a tool needs one, make it a pointer to this file.
 - Personal, uncommitted notes go in `AGENTS.local.md` (gitignored).
